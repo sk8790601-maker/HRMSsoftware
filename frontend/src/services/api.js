@@ -2,7 +2,7 @@ import axios from 'axios';
 
 export const TOKEN_KEY = 'peopledesk_token';
 
-const rawBaseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const rawBaseURL = import.meta.env.VITE_API_URL || 'https://hrmssoftware.onrender.com/api';
 const cleanBaseURL = rawBaseURL.replace(/\/+$/, '');
 const baseURL = cleanBaseURL.endsWith('/api') ? cleanBaseURL : `${cleanBaseURL}/api`;
 
