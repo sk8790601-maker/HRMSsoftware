@@ -2,7 +2,11 @@ import axios from 'axios';
 
 export const TOKEN_KEY = 'peopledesk_token';
 
-const api = axios.create({ baseURL: 'http://localhost:5000/api', timeout: 15000 });
+const rawBaseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const cleanBaseURL = rawBaseURL.replace(/\/+$/, '');
+const baseURL = cleanBaseURL.endsWith('/api') ? cleanBaseURL : `${cleanBaseURL}/api`;
+
+const api = axios.create({ baseURL, timeout: 15000 });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY);
